@@ -30,7 +30,10 @@ Hooks.once("ready", async function () {
       
       await Promise.all(
         messagesToDelete.map((message) => {
-          return message.delete();
+          if (message.id && game.messages.get(message.id))
+            return message.delete();
+          else
+            return Promise.resolve();
         })
       );
     }
